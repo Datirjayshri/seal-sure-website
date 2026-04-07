@@ -1,0 +1,43 @@
+<svg width="400" height="140" viewBox="0 0 400 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0055CC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#003D99;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7BC800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5FA000;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Logo Icon Group -->
+  <g filter="url(#glow)">
+    <!-- Left leaf (green) -->
+    <path d="M 35 75 Q 20 65 20 45 Q 20 40 25 38 Q 35 45 38 65" fill="url(#greenGrad)" />
+    
+    <!-- Right leaf (green) -->
+    <path d="M 65 75 Q 80 65 80 45 Q 80 40 75 38 Q 65 45 62 65" fill="url(#greenGrad)" />
+    
+    <!-- Main checkmark curved left (blue) -->
+    <path d="M 38 65 Q 35 55 45 40 Q 50 32 55 35" stroke="url(#blueGrad)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Main checkmark curved right (green) -->
+    <path d="M 55 35 Q 65 28 75 50" stroke="url(#greenGrad)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Top dot (blue) -->
+    <circle cx="50" cy="22" r="7.5" fill="url(#blueGrad)" />
+  </g>
+  
+  <!-- Text Group -->
+  <text x="105" y="95" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="url(#blueGrad)">
+    Seal
+    <tspan fill="url(#greenGrad)">Sure</tspan>
+  </text>
+</svg>
