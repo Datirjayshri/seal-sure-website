@@ -49,6 +49,7 @@ export function Resources() {
       readTime: "5 min read",
       date: "March 20, 2026",
       image: "https://images.unsplash.com/photo-1666018215790-867b14fe4822?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwc2lnbmF0dXJlJTIwZG9jdW1lbnQlMjBzaWduaW5nfGVufDF8fHx8MTc3NDUxOTk2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      contactLink: "/contact?intent=demo&product=esign#contact-form",
     },
     {
       title: "Understanding KYC Compliance in India",
@@ -56,6 +57,7 @@ export function Resources() {
       readTime: "8 min read",
       date: "March 18, 2026",
       image: "https://images.unsplash.com/photo-1762340275855-ae8f4c2c144e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpZGVudGl0eSUyMHZlcmlmaWNhdGlvbiUyMHNlY3VyaXR5fGVufDF8fHx8MTc3NDUxOTk2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      contactLink: "/contact?intent=demo&product=kyc#contact-form",
     },
     {
       title: "How HDFC Reduced Onboarding Time by 80%",
@@ -63,6 +65,7 @@ export function Resources() {
       readTime: "6 min read",
       date: "March 15, 2026",
       image: "https://images.unsplash.com/photo-1649056172285-79288aefaaa8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaW50ZWNoJTIwYmFua2luZyUyMHRlY2hub2xvZ3l8ZW58MXx8fHwxNzc0NDQ1NDQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      contactLink: "/contact?intent=sales&industry=banking#contact-form",
     },
     {
       title: "e-Stamp Integration: Complete Developer Guide",
@@ -70,6 +73,7 @@ export function Resources() {
       readTime: "10 min read",
       date: "March 12, 2026",
       image: "https://images.unsplash.com/photo-1760952851538-17a59f691efe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhcGklMjBkZXZlbG9wbWVudCUyMGNvZGluZ3xlbnwxfHx8fDE3NzQ1MTk5NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      contactLink: "/contact?intent=demo&product=estamp#contact-form",
     },
     {
       title: "Building Secure Video KYC Workflows",
@@ -77,6 +81,7 @@ export function Resources() {
       readTime: "7 min read",
       date: "March 10, 2026",
       image: "https://images.unsplash.com/photo-1762341114881-669da93fef88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGRpZ2l0YWwlMjB0ZWNobm9sb2d5JTIwb2ZmaWNlfGVufDF8fHx8MTc3NDUxOTk2OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      contactLink: "/contact?intent=demo&product=kyc#contact-form",
     },
     {
       title: "NOI Filing: Section 89B Compliance Guide",
@@ -84,6 +89,7 @@ export function Resources() {
       readTime: "6 min read",
       date: "March 8, 2026",
       image: "https://images.unsplash.com/photo-1576267423048-15c0040fec78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx0ZWFtJTIwY29sbGFib3JhdGlvbiUyMHN1Y2Nlc3N8ZW58MXx8fHwxNzc0NDE0MDAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      contactLink: "/contact?intent=demo&product=noi#contact-form",
     },
   ];
 
@@ -182,11 +188,14 @@ export function Resources() {
                       <span>{article.date}</span>
                     </div>
                     <Button
+                      asChild
                       variant="ghost"
                       className="mt-1.5 w-full justify-between group text-sm"
                     >
-                      Read More
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <Link to={article.contactLink}>
+                        Read More
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
                     </Button>
                   </div>
                 </Card>

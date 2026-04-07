@@ -194,7 +194,7 @@ export function AIChatbot() {
       setContext({ ...context, lastTopic: topic, interestedIn: newInterests });
 
       return {
-        text: `⚡ **Developer-Friendly eKyc API Suite** (50+ Endpoints):\n\n**Architecture:**\n• RESTful JSON API\n• Webhook support for real-time updates\n• OAuth 2.0 authentication\n• Rate limiting & quota management\n\n**SDKs Available:**\n• Node.js • Python • Java • PHP • Go • Ruby\n\n**Developer Experience:**\n• 📚 Comprehensive API documentation\n• 🧪 Sandbox environment (free)\n• 🔒 99.9% uptime SLA\n• 📞 Dedicated developer support\n• ⚙️ One-click integration templates\n\n🚀 **Integration Time**: 15-30 minutes for most use cases!`,
+        text: `⚡ **Developer-Friendly eKyc API Suite** (50+ Endpoints):\n\n**Architecture:**\n• RESTful JSON API\n• Webhook support for real-time updates\n• OAuth 2.0 authentication\n• Rate limiting & quota management\n\n**SDKs Available:**\n• Node.js • Python • Java • PHP • Go • Ruby\n\n**Developer Experience:**\n• 📚 Comprehensive API documentation\n• 🧪 Sandbox environment\n• 🔒 99.9% uptime SLA\n• 📞 Dedicated developer support\n• ⚙️ One-click integration templates\n\n🚀 **Integration Time**: 15-30 minutes for most use cases!`,
         actions: [
           { label: "API Documentation", link: marketplaceUrl },
           { label: "Request API Access", link: marketplaceUrl },

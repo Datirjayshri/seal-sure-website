@@ -482,7 +482,7 @@ export function APISuite() {
                 Start Building with SealSure APIs
               </h2>
               <p className="text-base lg:text-xl text-blue-100 mb-6 max-w-4xl mx-auto">
-                Get API access in minutes. Free sandbox, comprehensive documentation, and expert support.
+                Get API access in minutes with sandbox access, comprehensive documentation, and expert support.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
