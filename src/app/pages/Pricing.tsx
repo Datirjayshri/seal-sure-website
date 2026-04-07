@@ -10,62 +10,62 @@ export function Pricing() {
   const payAsYouGo = [
     { 
       service: "eSign", 
-      price: "₹5", 
-      unit: "per signature",
+      // price: "₹5", 
+      // unit: "per signature",
       description: "Aadhaar-based and DSC-enabled digital signatures"
     },
     { 
       service: "KYC Verification", 
-      price: "₹8", 
-      unit: "per check",
+      // price: "₹8", 
+      // unit: "per check",
       description: "Complete identity verification with video KYC"
     },
     { 
       service: "e-Stamp", 
-      price: "Duty + ₹10", 
-      unit: "per certificate",
+      // price: "Duty + ₹10", 
+      // unit: "per certificate",
       description: "Digital stamp duty across 21 Indian states"
     },
     { 
       service: "NOI Filing", 
-      price: "₹50", 
-      unit: "per filing",
+      // price: "₹50", 
+      // unit: "per filing",
       description: "Automated Notice of Intimation filing"
     },
     { 
       service: "PAN Verification", 
-      price: "₹3", 
-      unit: "per check",
+      // price: "₹3", 
+      // unit: "per check",
       description: "Instant PAN validation with IT records"
     },
     { 
       service: "Aadhaar Verification", 
-      price: "₹4", 
-      unit: "per check",
+      // price: "₹4", 
+      // unit: "per check",
       description: "Secure verification via DigiLocker"
     },
     { 
       service: "GST Verification", 
-      price: "₹5", 
-      unit: "per check",
+      // price: "₹5", 
+      // unit: "per check",
       description: "GSTIN validation and return filing status"
     },
     { 
       service: "Bank Account Verification", 
-      price: "₹6", 
-      unit: "per check",
+      // price: "₹6", 
+      // unit: "per check",
       description: "Penny-drop and name match verification"
     },
     { 
       service: "Driving License Check", 
-      price: "₹7", 
-      unit: "per check",
+      // price: "₹7", 
+      // unit: "per check",
       description: "RTO database validation"
     },
     { 
       service: "Employment Verification", 
-      price: "₹12", 
-      unit: "per check",
+      // price: "₹12", 
+      // unit: "per check",
       description: "UAN and EPFO verification"
     },
   ];

@@ -50,6 +50,12 @@ export function Header() {
           desc: "Mortgage registration under Section 89B",
           icon: "NO",
         },
+        {
+          name: "ESBTR",
+          path: "/esbtr",
+          desc: "Electronic Secure Bank and Treasury Receipt for Maharashtra only",
+          icon: "EB",
+        },
       ],
     },
   ];
@@ -60,7 +66,7 @@ export function Header() {
       items: [
         { name: "Banking & Finance", path: "/contact" },
         { name: "Real Estate", path: "/contact" },
-        { name: "Healthcare", path: "/contact" },
+        // { name: "Healthcare", path: "/contact" },
         { name: "HR & Recruitment", path: "/contact" },
       ],
     },
@@ -157,31 +163,44 @@ export function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: 0.2 }}
-                      className="absolute left-0 top-full z-50 mt-2 w-[620px] overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl"
+                      className="absolute left-0 top-full z-50 mt-2 w-[760px] overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-2xl"
                     >
-                      <div className="p-6">
-                        <div className="grid grid-cols-2 gap-6">
+                      <div className="p-5">
+                        <div className="grid grid-cols-2 gap-5">
                           {productsMenu.map((category) => (
-                            <div key={category.category}>
-                              <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            <div
+                              key={category.category}
+                              className={
+                                category.category === "Compliance & Regulatory"
+                                  ? "col-span-2"
+                                  : ""
+                              }
+                            >
+                              <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
                                 {category.category}
                               </h4>
-                              <div className="space-y-2">
+                              <div
+                                className={
+                                  category.category === "Compliance & Regulatory"
+                                    ? "grid grid-cols-3 gap-2"
+                                    : "space-y-1.5"
+                                }
+                              >
                                 {category.items.map((item) => (
                                   <Link
                                     key={item.name}
                                     to={item.path}
-                                    className="group block rounded-xl p-3 transition-colors hover:bg-blue-50"
+                                    className="group block rounded-xl p-2.5 transition-colors hover:bg-blue-50"
                                   >
                                     <div className="flex items-start gap-3">
-                                      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xs font-semibold text-blue-700">
+                                      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-blue-100 text-[11px] font-semibold text-blue-700">
                                         {item.icon}
                                       </div>
-                                      <div>
-                                        <div className="mb-1 font-semibold text-gray-900 group-hover:text-blue-600">
+                                      <div className="min-w-0">
+                                        <div className="mb-0.5 text-[15px] font-semibold text-gray-900 group-hover:text-blue-600">
                                           {item.name}
                                         </div>
-                                        <div className="text-sm text-gray-600">
+                                        <div className="text-[13px] leading-snug text-gray-600">
                                           {item.desc}
                                         </div>
                                       </div>
@@ -241,7 +260,7 @@ export function Header() {
               </div>
 
               <Link to="/api-suite" className={navLinkClass}>
-                eKyc API Suite
+                eKYC API Suite
               </Link>
 
               <Link to="/pricing" className={navLinkClass}>

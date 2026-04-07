@@ -83,7 +83,7 @@ export function Home() {
     },
     {
       icon: Zap,
-      title: "Instant eKyc API Suite",
+      title: "Instant eKYC API Suite",
       product: "api",
       tagline: "Real-Time Verification",
       description: "50+ verification APIs covering identity, employment, business entities, banking, professional credentials, fraud detection, and utilities - all with sub-second response times",
@@ -108,7 +108,7 @@ export function Home() {
       features: ["21 States Coverage", "Multiple Stamp Types", "3.5M+ Stamps Processed"],
     },
     {
-      title: "eKyc API Suite",
+      title: "eKYC API Suite",
       description: "Comprehensive 50+ verification APIs for identity, business, banking, and fraud detection with real-time responses",
       icon: Code2,
       features: ["Real-time Verification", "Easy Integration", "Sandbox Environment", "Comprehensive Documentation"],
@@ -125,7 +125,7 @@ export function Home() {
 
   const industries = [
     { name: "Banking & Financial Services", image: "https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?w=400&q=80", color: "from-blue-500 to-blue-600", slug: "banking" },
-    { name: "Healthcare & Pharma", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80", color: "from-red-500 to-pink-600", slug: "healthcare" },
+    // { name: "Healthcare & Pharma", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80", color: "from-red-500 to-pink-600", slug: "healthcare" },
     { name: "Online Gaming", image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400&q=80", color: "from-purple-500 to-purple-600", slug: "gaming" },
     { name: "Education", image: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&q=80", color: "from-amber-500 to-orange-600", slug: "education" },
     { name: "Manufacturing", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&q=80", color: "from-slate-500 to-gray-600", slug: "manufacturing" },
@@ -419,67 +419,30 @@ export function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7 }}
                   viewport={{ once: true }}
-                  className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(520px,0.95fr)] lg:gap-12"
+                  className="grid items-center gap-5 lg:grid-cols-[minmax(320px,0.82fr)_minmax(0,1fr)] lg:gap-6"
                 >
-                  {/* Content */}
-                  <div className={`${index % 2 === 1 ? "lg:order-1" : "lg:order-1"} max-w-xl`}>
-                    <div className={`mb-5 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r ${solution.gradient} px-5 py-3 text-slate-950 shadow-sm`}>
-                      <solution.icon className="h-5 w-5" />
-                      <span className="font-semibold">{solution.tagline}</span>
-                    </div>
-
-                    <h3 className="mb-5 text-3xl font-bold tracking-tight text-slate-950 lg:text-5xl">
-                      {solution.title}
-                    </h3>
-                    <p className="mb-7 text-lg leading-relaxed text-slate-600 lg:text-[1.05rem]">
-                      {solution.description}
-                    </p>
-
-                    <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {solution.features.map((feature, idx) => (
-                        <div
-                          key={idx}
-                          className="flex min-h-[78px] items-center gap-3 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm transition-all hover:border-blue-200 hover:shadow-lg"
-                        >
-                          <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-green-500" />
-                          <span className="text-base font-medium text-slate-700">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <Link to={`/contact?intent=sales&product=${solution.product}#contact-form`}>
-                      <Button
-                        size="lg"
-                        className={`group rounded-2xl bg-gradient-to-r ${solution.gradient} px-8 py-6 text-lg transition-all hover:shadow-2xl`}
-                      >
-                        Explore Solution
-                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                      </Button>
-                    </Link>
-                  </div>
-
                   {/* Image */}
-                  <div className={index % 2 === 1 ? "lg:order-2" : "lg:order-2"}>
+                  <div className={index === 1 ? "lg:order-2" : "lg:order-1"}>
                     <div className="relative group">
-                      <div className={`absolute -inset-4 bg-gradient-to-r ${solution.gradient} opacity-20 rounded-3xl blur-2xl group-hover:opacity-30 transition-opacity`}></div>
-                      <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                      <div className={`absolute -inset-3 bg-gradient-to-r ${solution.gradient} opacity-20 rounded-3xl blur-2xl group-hover:opacity-30 transition-opacity`}></div>
+                      <div className="relative overflow-hidden rounded-3xl shadow-2xl">
                         <OptimizedImage
                           src={solution.image}
                           alt={solution.title}
-                          className="h-[320px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[380px] lg:h-[430px]"
+                          className={`h-[250px] w-full object-cover transition-transform duration-700 group-hover:scale-105 sm:h-[300px] lg:h-[360px] ${index === 1 ? "object-right" : "object-left"}`}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
                         
                         {/* Stat overlay */}
-                        <div className="absolute bottom-5 left-5 right-5">
-                          <div className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-xl">
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <div className="rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-xl sm:p-5">
                             <div className="flex items-center justify-between">
-                              <div>
-                                <div className="mb-1 text-4xl font-bold text-white">{solution.stats.value}</div>
-                                <div className="text-blue-100">{solution.stats.label}</div>
+                              <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${solution.gradient} sm:h-16 sm:w-16`}>
+                                <solution.icon className="h-7 w-7 text-white sm:h-8 sm:w-8" />
                               </div>
-                              <div className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${solution.gradient}`}>
-                                <solution.icon className="h-8 w-8 text-white" />
+                              <div className="text-right">
+                                <div className="mb-1 text-3xl font-bold text-white sm:text-4xl">{solution.stats.value}</div>
+                                <div className="text-sm text-blue-100 sm:text-base">{solution.stats.label}</div>
                               </div>
                             </div>
                           </div>
@@ -487,6 +450,44 @@ export function Home() {
                       </div>
                     </div>
                   </div>
+
+                  {/* Content */}
+                  <div className={`max-w-md ${index === 1 ? "lg:order-1" : "lg:order-2"}`}>
+                    <div className={`mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r ${solution.gradient} px-4 py-2.5 text-slate-950 shadow-sm`}>
+                      <solution.icon className="h-4 w-4" />
+                      <span className="font-semibold">{solution.tagline}</span>
+                    </div>
+
+                    <h3 className="mb-3 text-xl font-bold tracking-tight text-slate-950 lg:text-3xl">
+                      {solution.title}
+                    </h3>
+                    <p className="mb-4 text-sm leading-relaxed text-slate-600 lg:text-base">
+                      {solution.description}
+                    </p>
+
+                    <div className="mb-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      {solution.features.map((feature, idx) => (
+                        <div
+                          key={idx}
+                          className="flex min-h-[62px] items-center gap-2.5 rounded-xl border border-slate-100 bg-white px-3.5 py-2.5 shadow-sm transition-all hover:border-blue-200 hover:shadow-lg"
+                        >
+                          <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-green-500" />
+                          <span className="text-sm font-medium text-slate-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <Link to={`/contact?intent=sales&product=${solution.product}#contact-form`}>
+                      <Button
+                        size="lg"
+                        className={`group rounded-2xl bg-gradient-to-r ${solution.gradient} px-6 py-4 text-base transition-all hover:shadow-2xl`}
+                      >
+                        Explore Solution
+                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                      </Button>
+                    </Link>
+                  </div>
+
                 </motion.div>
               ))}
             </div>

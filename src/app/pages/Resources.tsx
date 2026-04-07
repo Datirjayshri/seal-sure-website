@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
   BookOpen,
   FileText,
@@ -14,6 +14,7 @@ import { OptimizedImage } from "../components/utils";
 import { AdvancedParticles, WaveAnimation, GradientOrbs } from "../components/AdvancedAnimations";
 
 export function Resources() {
+  const navigate = useNavigate();
   const marketplaceUrl = "https://api-marketplace-uat.sealsure.in";
   const categories = [
     {
@@ -188,14 +189,12 @@ export function Resources() {
                       <span>{article.date}</span>
                     </div>
                     <Button
-                      asChild
                       variant="ghost"
                       className="mt-1.5 w-full justify-between group text-sm"
+                      onClick={() => navigate(article.contactLink)}
                     >
-                      <Link to={article.contactLink}>
                         Read More
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </Link>
                     </Button>
                   </div>
                 </Card>

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -8,14 +9,44 @@ import {
   Shield,
   AlertTriangle,
   Clock,
+  ScanSearch,
+  BadgeCheck,
+  FileCheck,
 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "../components/ui/dialog";
 import { motion } from "motion/react";
 import { AdvancedParticles, WaveAnimation, GradientOrbs } from "../components/AdvancedAnimations";
 
 export function KYC() {
   const marketplaceUrl = "https://api-marketplace-uat.sealsure.in";
+  const [openPan, setOpenPan] = useState(false);
+  const [activePanStep, setActivePanStep] = useState(0);
+
+  const panVerificationSteps = [
+    {
+      title: "PAN submitted",
+      description: "PAN number is captured and normalized for validation.",
+      icon: Fingerprint,
+    },
+    {
+      title: "Database match",
+      description: "Identity details are checked against source records.",
+      icon: ScanSearch,
+    },
+    {
+      title: "Verification complete",
+      description: "Status is confirmed and the response is prepared instantly.",
+      icon: BadgeCheck,
+    },
+  ];
   const features = [
     {
       icon: FileSearch,
@@ -50,15 +81,34 @@ export function KYC() {
   ];
 
   const verifications = [
-    { name: "Aadhaar XML/OCR", time: "< 5s" },
     { name: "PAN Card", time: "< 3s" },
     { name: "Driving License", time: "< 5s" },
     { name: "Passport", time: "< 5s" },
     { name: "Voter ID", time: "< 5s" },
-    { name: "Bank Account", time: "< 7s" },
-    { name: "GST Number", time: "< 8s" },
+    { name: "Bank", time: "< 7s" },
+    { name: "GST", time: "< 8s" },
     { name: "UAN/EPFO", time: "< 10s" },
+    { name: "Aadhaar XML/OCR", time: "< 5s" },
+    { name: "Mobile", time: "< 2s" },
+    { name: "Court", time: "< 12s" },
+    { name: "UDYAM", time: "< 6s" },
+     {name: "CIBIL",time:"<6s"}
   ];
+
+  useEffect(() => {
+    if (!openPan) {
+      setActivePanStep(0);
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActivePanStep((currentStep) =>
+        currentStep === panVerificationSteps.length - 1 ? currentStep : currentStep + 1
+      );
+    }, 900);
+
+    return () => window.clearInterval(intervalId);
+  }, [openPan, panVerificationSteps.length]);
 
   return (
     <div className="min-h-screen">
@@ -159,7 +209,12 @@ export function KYC() {
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 hover:shadow-lg transition-shadow border-2 hover:border-purple-200">
+                <Card
+                  className={`p-6 hover:shadow-lg transition-shadow border-2 hover:border-purple-200 ${
+                    item.name === "PAN Card" ? "cursor-pointer" : ""
+                  }`}
+                  onClick={item.name === "PAN Card" ? () => setOpenPan(true) : undefined}
+                >
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="font-semibold mb-1">{item.name}</h3>
@@ -176,6 +231,93 @@ export function KYC() {
           </div>
         </div>
       </section>
+
+      <Dialog open={openPan} onOpenChange={setOpenPan}>
+        <DialogContent className="max-w-xl border-blue-100 bg-white p-0 overflow-hidden">
+          <div className="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 p-6 text-white">
+            <DialogHeader className="text-left">
+              <DialogTitle className="text-2xl font-bold text-white">
+                PAN Verification Steps
+              </DialogTitle>
+              <DialogDescription className="text-base text-blue-100">
+                See how PAN verification moves from input to confirmed response in seconds.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+
+          <div className="space-y-5 p-6">
+            <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-600">
+                    Live Flow
+                  </p>
+                  <h3 className="text-xl font-semibold text-slate-900">
+                    PAN Card Verification
+                  </h3>
+                </div>
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600">
+                  <FileCheck className="h-6 w-6 text-white" />
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {panVerificationSteps.map((step, stepIndex) => {
+                  const isCompleted = stepIndex < activePanStep;
+                  const isActive = stepIndex === activePanStep;
+
+                  return (
+                    <motion.div
+                      key={step.title}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.25, delay: stepIndex * 0.08 }}
+                      className={`rounded-2xl border p-4 transition-all ${
+                        isCompleted || isActive
+                          ? "border-blue-200 bg-white shadow-sm"
+                          : "border-slate-200 bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <div
+                          className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl ${
+                            isCompleted
+                              ? "bg-green-100 text-green-600"
+                              : isActive
+                                ? "bg-blue-100 text-blue-600"
+                                : "bg-slate-200 text-slate-500"
+                          }`}
+                        >
+                          <step.icon className="h-5 w-5" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center justify-between gap-3">
+                            <h4 className="font-semibold text-slate-900">{step.title}</h4>
+                            {isCompleted ? (
+                              <CheckCircle2 className="h-5 w-5 text-green-600" />
+                            ) : isActive ? (
+                              <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                                Processing
+                              </span>
+                            ) : (
+                              <span className="text-xs font-medium text-slate-400">
+                                Pending
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                            {step.description}
+                          </p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <section className="relative overflow-hidden bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 py-14 text-white lg:py-14">
         <div className="absolute inset-0 opacity-40">

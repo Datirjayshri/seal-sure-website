@@ -3,6 +3,7 @@ import { Root } from "./pages/Root";
 import { Home } from "./pages/Home";
 import { ESign } from "./pages/ESign";
 import { EStamp } from "./pages/EStamp";
+import { ESBTR } from "./pages/ESBTR";
 import { KYC } from "./pages/KYC";
 import { NOI } from "./pages/NOI";
 import { APISuite } from "./pages/APISuite";
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { index: true, Component: Home },
       { path: "esign", Component: ESign },
       { path: "estamp", Component: EStamp },
+      { path: "esbtr", Component: ESBTR },
       { path: "kyc", Component: KYC },
       { path: "noi", Component: NOI },
       { path: "api-suite", Component: APISuite },
